@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Thomas Fernkorn Baudienstleistungen</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#2d6a4f;--gd:#1b4332;--gl:#40916c;--o:#e76f00;--o2:#cf6200;--bg:#f8f9fa;--tx:#1a1a1a;--mu:#666;--r:12px}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--tx)}
+nav{position:sticky;top:0;z-index:99;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:space-between;padding:0 6%;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1rem;color:var(--gd);text-decoration:none}
+.lb{width:36px;height:36px;background:var(--g);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.lb svg{width:20px;height:20px;fill:#fff}
+.nl{display:flex;gap:24px;list-style:none}
+.nl a{text-decoration:none;color:var(--tx);font-size:.88rem;font-weight:500}
+.nl a:hover{color:var(--g)}
+.bo{background:var(--o);color:#fff;padding:9px 20px;border-radius:8px;font-weight:700;font-size:.88rem;text-decoration:none}
+.bo:hover{background:var(--o2)}
+#hero{background:var(--g);padding:80px 6%;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hb{font-size:.7rem;font-weight:700;letter-spacing:2px;color:#a8d5be;text-transform:uppercase;margin-bottom:14px}
+#hero h1{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:18px}
+#hero p{color:#c8e6d6;font-size:.93rem;line-height:1.7;margin-bottom:28px}
+.bh{display:inline-block;background:var(--o);color:#fff;padding:13px 26px;border-radius:10px;font-weight:700;text-decoration:none}
+.bh:hover{background:var(--o2)}
+.hi{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.hi img{width:100%;height:100%;object-fit:cover}
+#ueber{padding:80px 6%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.st{font-size:clamp(1.5rem,2.8vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:18px}
+.sl{font-size:.97rem;font-weight:600;color:var(--g);margin-bottom:10px;line-height:1.6}
+.sx{color:var(--mu);font-size:.93rem;line-height:1.75}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.sc{background:var(--bg);border-radius:var(--r);padding:22px}
+.si{width:38px;height:38px;background:var(--gd);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.si svg{width:18px;height:18px;fill:#fff}
+.slb{font-size:.72rem;color:var(--mu);margin-bottom:3px}
+.sv{font-size:1.9rem;font-weight:800}
+.ss{font-size:.75rem;color:var(--mu);margin-top:2px}
+.ui{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.ui img{width:100%;height:100%;object-fit:cover}
+#leistungen{padding:80px 6%;background:var(--bg)}
+.sh{max-width:660px;margin-bottom:44px}
+.sh p{color:var(--mu);font-size:.93rem;line-height:1.7;margin-top:10px}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ca{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s}
+.ca:hover{transform:translateY(-4px);box-shadow:0 8px 22px rgba(0,0,0,.1)}
+.ci{aspect-ratio:16/9;overflow:hidden;position:relative;background:#ccc}
+.ci img{width:100%;height:100%;object-fit:cover}
+.ct{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.5);color:#fff;font-size:.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:4px}
+.cb{padding:18px}
+.cb h3{font-size:1rem;font-weight:700;margin-bottom:7px}
+.cb p{font-size:.85rem;color:var(--mu);line-height:1.6}
+#vorteile{background:var(--gd);padding:80px 6%;color:#fff}
+#vorteile .st{color:#fff}
+.vi{color:#a8d5be;font-size:.93rem;line-height:1.7;max-width:580px;margin-bottom:38px}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.vc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:26px}
+.vic{width:42px;height:42px;background:var(--gl);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.vic svg{width:20px;height:20px;fill:#fff}
+.vc h3{font-size:.97rem;font-weight:700;margin-bottom:9px}
+.vc p{font-size:.85rem;color:#a8d5be;line-height:1.65}
+#kontakt{padding:80px 6%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.kl{display:flex;flex-direction:column;gap:18px;margin-top:28px}
+.ki{display:flex;align-items:center;gap:13px}
+.kic{width:42px;height:42px;background:var(--bg);border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.kic svg{width:19px;height:19px;fill:var(--g)}
+.ki span,.ki a{font-size:.92rem;color:var(--mu);text-decoration:none}
+.ki a:hover{color:var(--g)}
+.kf{background:var(--bg);border-radius:var(--r);padding:32px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.fg label{font-size:.8rem;font-weight:600}
+.fg input,.fg textarea,.fg select{padding:10px 13px;border:1.5px solid #ddd;border-radius:8px;font-family:inherit;font-size:.88rem;outline:none;background:#fff;transition:border-color .2s}
+.fg input:focus,.fg textarea:focus{border-color:var(--g)}
+.fg textarea{resize:vertical;min-height:100px}
+.bs{width:100%;background:var(--o);color:#fff;border:none;padding:13px;border-radius:10px;font-weight:700;font-size:.97rem;cursor:pointer}
+.bs:hover{background:var(--o2)}
+footer{background:var(--gd);color:#a8d5be;text-align:center;padding:26px;font-size:.82rem}
+footer a{color:#a8d5be;text-decoration:none}
+footer a:hover{color:#fff}
+@media(max-width:900px){#hero,#ueber,#kontakt{grid-template-columns:1fr}.cg,.vg{grid-template-columns:1fr 1fr}.sg{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.nl{display:none}.cg,.vg,.sg{grid-template-columns:1fr}.fr{grid-template-columns:1fr}#hero,#ueber,#leistungen,#vorteile,#kontakt{padding:60px 5%}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="logo">
+    <div class="lb"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V21H3V9.5z"/></svg></div>
+    TF Baudienstleistungen
+  </a>
+  <ul class="nl">
+    <li><a href="#ueber">Über uns</a></li>
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#vorteile">Qualität</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="#kontakt" class="bo">Kontaktieren Sie uns</a>
+</nav>
+
+<section id="hero">
+  <div>
+    <div class="hb">Qualität, der Sie vertrauen können</div>
+    <h1>Baudienstleistungen,<br>auf die Sie sich<br>verlassen können</h1>
+    <p>Thomas Fernkorn Baudienstleistungen steht für zuverlässige Bau- und Erdarbeiten im Raum Leinefelde-Worbis. Baggerarbeiten, Pflaster, Abriss und mehr – alles aus einer Hand.</p>
+    <a href="#kontakt" class="bh">Jetzt anfragen</a>
+  </div>
+  <div class="hi">
+    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Baggerarbeiten"/>
+  </div>
+</section>
+
+<section id="ueber">
+  <div>
+    <h2 class="st">Ihr verlässlicher Partner<br>im Eichsfeld</h2>
+    <p class="sl">Thomas Fernkorn Baudienstleistungen – Qualität, Ehrlichkeit und persönlicher Service.</p>
+    <p class="sx">Wir setzen auf hochwertige Geräte, sorgfältige Ausführung und persönlichen Einsatz – für langlebige Ergebnisse, auf die Sie sich verlassen können.</p>
+    <div class="sg">
+      <div class="sc">
+        <div class="si"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <div class="slb">Abschlussquote</div><div class="sv">100%</div><div class="ss">pünktlich, immer</div>
+      </div>
+      <div class="sc">
+        <div class="si"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div>
+        <div class="slb">Kundenzufriedenheit</div><div class="sv">TOP</div><div class="ss">geprüfte Qualität</div>
+      </div>
+      <div class="sc">
+        <div class="si"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+        <div class="slb">Garantie</div><div class="sv">✓</div><div class="ss">auf alle Arbeiten</div>
+      </div>
+      <div class="sc">
+        <div class="si"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></div>
+        <div class="slb">Notfallservice</div><div class="sv">24/7</div><div class="ss">auf Anfrage</div>
+      </div>
+    </div>
+  </div>
+  <div class="ui">
+    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80" alt="Team"/>
+  </div>
+</section>
+
+<section id="leistungen">
+  <div class="sh">
+    <h2 class="st">Unsere Leistungen</h2>
+    <p>Umfassende Bau- und Dienstleistungen für Privathaushalte und Unternehmen – präzise und zuverlässig ausgeführt.</p>
+  </div>
+  <div class="cg">
+    <div class="ca">
+      <div class="ci">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Baggerarbeiten"/>
+        <span class="ct">Erdarbeiten</span>
+      </div>
+      <div class="cb"><h3>Baggerarbeiten</h3><p>Professionelle Erdarbeiten und Aushub für Bauprojekte jeder Größenordnung.</p></div>
+    </div>
+    <div class="ca">
+      <div class="ci">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Hausmeisterservice"/>
+        <span class="ct">Objektbetreuung</span>
+      </div>
+      <div class="cb"><h3>Hausmeisterservice &amp; Objektbetreuung</h3><p>Zuverlässige Betreuung Ihrer Immobilie – Wartung, Pflege und schnelle Hilfe.</p></div>
+    </div>
+    <div class="ca">
+      <div class="ci">
+        <img src="https://images.unsplash.com/photo-1509923952002-0ff39fc99492?w=600&q=80" alt="Pflasterarbeiten"/>
+        <span class="ct">Langlebig</span>
+      </div>
+      <div class="cb"><h3>Pflasterarbeiten</h3><p>Robuste Pflasterlösungen für Einfahrten, Wege und Außenflächen.</p></div>
+    </div>
+    <div class="ca">
+      <div class="ci">
+        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80" alt="Baugerätevermietung"/>
+        <span class="ct">Vermietung</span>
+      </div>
+      <div class="cb"><h3>Baugerätevermietung</h3><p>Modernes Baugerät tages- oder wochenweise mieten – flexibel und einsatzbereit.</p></div>
+    </div>
+    <div class="ca">
+      <div class="ci">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="Abrissarbeiten"/>
+        <span class="ct">Rückbau</span>
+      </div>
+      <div class="cb"><h3>Abrissarbeiten</h3><p>Kontrollierter Rückbau von Gebäuden und Bauteilen – sicher und fachgerecht.</p></div>
+    </div>
+    <div class="ca">
+      <div class="ci" style="background:linear-gradient(135deg,#2d6a4f,#40916c);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#a8d5be;font-size:.82rem;text-align:center;padding:16px;">
+        <svg style="width:38px;height:38px;fill:#a8d5be" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        Eigenes Bild einfügen
+      </div>
+      <div class="cb"><h3>Weitere Leistungen</h3><p>Sprechen Sie uns an – wir finden die passende Lösung für Ihr Projekt.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="vorteile">
+  <h2 class="st">Warum Thomas Fernkorn<br>Baudienstleistungen?</h2>
+  <p class="vi">Wir verbinden handwerkliche Erfahrung mit modernen Maschinen und persönlichem Einsatz.</p>
+  <div class="vg">
+    <div class="vc">
+      <div class="vic"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+      <h3>Zuverlässigkeit</h3>
+      <p>Pünktliche Ausführung und verlässliche Kommunikation – wir halten, was wir versprechen.</p>
+    </div>
+    <div class="vc">
+      <div class="vic"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div>
+      <h3>Qualität &amp; Sicherheit</h3>
+      <p>Alle Arbeiten nach höchsten Standards mit professionellem Gerät – sauber und nachhaltig.</p>
+    </div>
+    <div class="vc">
+      <div class="vic"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+      <h3>Persönlicher Service</h3>
+      <p>Direkter Ansprechpartner, ehrliche Beratung und individuelle Lösungen für jedes Projekt.</p>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div>
+    <h2 class="st">Kontaktieren Sie uns</h2>
+    <p class="sx">Haben Sie ein Projekt? Wir melden uns schnell und unkompliziert zurück.</p>
+    <div class="kl">
+      <div class="ki">
+        <div class="kic"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C9.61 21 3 14.39 3 6a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg></div>
+        <a href="tel:01751654192">0175 1654192</a>
+      </div>
+      <div class="ki">
+        <div class="kic"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+        <a href="mailto:Info.thomasfernkorn@gmail.com">Info.thomasfernkorn@gmail.com</a>
+      </div>
+      <div class="ki">
+        <div class="kic"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z"/></svg></div>
+        <span>Sommerbergstraße 1, 37339 Leinefelde-Worbis</span>
+      </div>
+    </div>
+  </div>
+  <div class="kf">
+    <div class="fr">
+      <div class="fg"><label>Vorname</label><input type="text" placeholder="Max"/></div>
+      <div class="fg"><label>Nachname</label><input type="text" placeholder="Mustermann"/></div>
+    </div>
+    <div class="fg"><label>E-Mail</label><input type="email" placeholder="max@beispiel.de"/></div>
+    <div class="fg"><label>Telefon</label><input type="tel" placeholder="0175 123456"/></div>
+    <div class="fg">
+      <label>Leistung</label>
+      <select>
+        <option value="">Bitte wählen...</option>
+        <option>Baggerarbeiten</option>
+        <option>Hausmeisterservice &amp; Objektbetreuung</option>
+        <option>Pflasterarbeiten</option>
+        <option>Baugerätevermietung</option>
+        <option>Abrissarbeiten</option>
+        <option>Sonstiges</option>
+      </select>
+    </div>
+    <div class="fg"><label>Nachricht</label><textarea placeholder="Beschreiben Sie Ihr Projekt..."></textarea></div>
+    <button class="bs">Anfrage senden</button>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 Thomas Fernkorn Baudienstleistungen · <a href="#kontakt">Kontakt</a> · Sommerbergstraße 1, 37339 Leinefelde-Worbis
+</footer>
+
+</body>
+</html>
